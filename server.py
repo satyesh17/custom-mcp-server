@@ -44,6 +44,14 @@ def list_my_notes() -> list[str]:
     notes_dir = Path("notes")
     return [note.name for note in notes_dir.glob("*.md")]
 
+@mcp.tool()
+def read_note(filename: str) -> str:
+    """Read the full contents of a specific note file."""
+    note_path = Path("notes") / filename
+    if not note_path.exists():
+        return f"Error: Note '{filename}' not found."
+    return note_path.read_text()
+
 
 @mcp.resource("notes://{filename}")
 def get_note(filename: str) -> str:
