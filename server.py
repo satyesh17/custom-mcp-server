@@ -82,4 +82,4 @@ def reflect_on_day(day_number: int) -> str:
 
 
 if __name__ == "__main__":
-    mcp.run()
+    mcp.run(transport="streamable-http")
